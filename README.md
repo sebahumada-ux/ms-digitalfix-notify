@@ -212,3 +212,7 @@ Notify
 ```
 
 El microservicio forma parte de la arquitectura Cloud Native de DigitalFix y permite separar el procesamiento asíncrono del flujo principal de órdenes de trabajo.
+
+## Cierre EFT — 6 de diciembre de 2026
+
+Notify incorpora auditoría Kafka tipada con grupo digitalfix-notify-auditoria, habilitada con KAFKA_AUDIT_ENABLED=true. RABBIT_DLQ_LOG_ENABLED=true habilita el registro de cola, routing key, x-death y payload acotado; luego se confirma y retira el mensaje de la DLQ. Aprobar esa política antes de producción. En AWS se verificaron eventos CREADA/ASIGNADA, comandos EMAIL y DISPATCH con ACK, y registro del mensaje rechazado en q.cmd.email.dlq. Correo y despacho son simulados.
